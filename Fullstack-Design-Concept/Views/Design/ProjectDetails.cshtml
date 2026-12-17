@@ -1,0 +1,38 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+@{ ViewData["Title"] = "Project"; }
+
+<div class="row g-4 py-4">
+  <partial name="_ProjectSidebar" />
+
+  <section class="col-lg-9">
+    <div class="d-flex justify-content-between align-items-start">
+      <h1>Project about cats</h1>
+      <button class="btn btn-outline-warning">♡ Favorite</button>
+    </div>
+
+    <div class="row text-body-secondary mb-4">
+      <div class="col-sm-6">Start: 2026-12-01</div>
+      <div class="col-sm-6">End: 2027-01-15</div>
+      <div class="col-sm-6">Status: <span class="badge text-bg-success">Active</span></div>
+      <div class="col-sm-6">Members: 4</div>
+    </div>
+
+    <h4>Description</h4>
+    <p>Placeholder text describing the project, its goal and what the team is building.</p>
+
+    <h4 class="mt-4">Wanted skills</h4>
+    <div class="mb-4">
+      <span class="badge text-bg-warning">C#</span>
+      <span class="badge text-bg-warning">SQL</span>
+      <span class="badge text-bg-warning">ASP.NET Core</span>
+    </div>
+
+    <button class="btn btn-accent">Join project</button>
+  </section>
+</div>

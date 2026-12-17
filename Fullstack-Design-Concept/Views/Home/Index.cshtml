@@ -1,0 +1,46 @@
+﻿@model List<ProjectDemo>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="py-5">
+<h1 class="display-5 fw-bold">[Company]<span class="accent">Explore project for you</span></h1>
+<p class="lead text-body-secondary">Short info and background about the site. </p>
+</section>
+
+<h2 class="text-center mb-4">Popular projects</h2>
+<div id="popular" class="carousel slide mb-5" data-bs-ride="carousel">
+    <div class="carousel-inner">
+         @{ var first = true; }
+        @foreach (var group in Model.Chunk(3))
+        {
+
+
+        <div class="carousel-item @(first ? "active" : "")">
+            <div class="row g-3">
+                @foreach (var p in group)
+                    {
+                        <div class="col-md-4"><partial name="_ProjectCard" model="p" /></div>
+                    }
+            </div>
+        </div>
+        first = false;
+        }
+         </div>
+        
+       
+      <button class="carousel-control-prev" data-bs-target="#popular" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span></button>
+
+            <button class="carousel-control-next" data-bs-target="#popular" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span></</button>
+</div>
+
+<div class="text-center mb-5">
+    <a class="btn btn-accent btn-lg" asp-area="" asp-controller="Design" asp-action="Projects">See more projects -></a>
+</div>
+
+<section class="py-4 border-top">
+    <h2>About us</h2>
+    <p class="text-body-secondary">Placeholder text about the company.</p>
+</section>
