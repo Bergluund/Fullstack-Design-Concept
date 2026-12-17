@@ -1,0 +1,16 @@
+﻿@model ProjectDemo
+@{ ViewData["Title"] = "Edit project"; }
+
+<div class="row g-4 py-4"> 
+  
+      <input type="hidden" asp-for="Id"></input>
+      <section class="col-lg-9">
+           <h1 class="mb-4">@Model.Title</h1>
+        <form method="post">
+            <partial name="_ProjectForm" model="Model" />
+            <button type="submit" class="btn btn-accent">Save changes</button>
+            <a class="btn btn-outline-secondary" asp-action="ProjectDetails" asp-route-id="@Model.Id">Cancel</a>
+        </form>
+      </section>
+</div>
+

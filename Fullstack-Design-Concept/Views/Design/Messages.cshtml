@@ -1,0 +1,55 @@
+﻿@model List<MessageDemo>
+@{
+    ViewData["Title"] = "Messages";
+    var selected = Model.FirstOrDefault(m => m.Id == (int?)ViewData["SelectedId"]) ?? Model.First();
+}
+
+<div class="row g-4 py-4">
+    @* Vänster: inkorgen *@
+    <aside class="col-lg-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">Inbox</h4>
+            <span class="badge text-bg-warning">@Model.Count(m => !m.IsRead) unread</span>
+        </div>
+
+        <div class="list-group">
+            @foreach (var m in Model)
+            {
+                <a asp-action="Messages" asp-route-id="@m.Id"
+                   class="list-group-item list-group-item-action @(m.Id == selected.Id ? "active" : "")">
+                    <div class="d-flex justify-content-between">
+                        <span class="@(m.IsRead ? "" : "fw-bold")">@m.SenderName</span>
+                        <small>@m.SentAt.ToString("d MMM")</small>
+                    </div>
+                    <small class="d-block text-truncate">@m.Text</small>
+                </a>
+            }
+        </div>
+    </aside>
+
+    @* Höger: valt meddelande *@
+    <section class="col-lg-8">
+        <div class="card p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h4 class="mb-0">@selected.SenderName</h4>
+                    <small class="text-body-secondary">@selected.SentAt.ToString("yyyy-MM-dd HH:mm")</small>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-secondary">Mark as unread</button>
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </div>
+            </div>
+
+            <p>@selected.Text</p>
+
+            <hr />
+
+            <form method="post" asp-action="SendMessage">
+                <label for="reply" class="form-label">Reply</label>
+                <textarea id="reply" name="Text" class="form-control mb-3" rows="4" placeholder="Write a reply..."></textarea>
+                <button type="submit" class="btn btn-accent">Send reply</button>
+            </form>
+        </div>
+    </section>
+</div>

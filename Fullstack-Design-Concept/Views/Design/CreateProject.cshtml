@@ -1,0 +1,13 @@
+﻿@model ProjectDemo
+@{ ViewData["Title"] = "Create project"; }
+
+<div class="row g-4 py-4"> 
+      <section class="col-lg-8 mx-auto">
+           <h1 class="mb-4">Create project</h1>
+        <form method="post">
+            <partial name="_ProjectForm" model="Model" />
+            <button type="submit" class="btn btn-accent">Create project</button>
+            <a class="btn btn-outline-secondary" asp-action="Projects">Cancel</a>
+        </form>
+      </section>
+</div>

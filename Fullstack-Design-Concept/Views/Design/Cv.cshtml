@@ -18,14 +18,17 @@
         <span class="badge text-bg-warning">ASP.NET Core</span>
         <span class="badge text-bg-warning">SQL</span>
       </div>
-      <a class="btn btn-accent w-100 mb-2" href="#">Send message</a>
+      <a class="btn btn-accent w-100 mb-2" data-bs-toggle="modal" data-bs-target="#messageModal">Send message</a>
       <a class="btn btn-outline-secondary w-100" href="#">Edit profile</a>
     </div>
 
   </aside>
   <section class="col-lg-8">
     <h4>About me</h4>
-    <p>Placeholder text about the person.</p>
+    <p>I'm a full-stack developer based in Örebro who enjoys turning messy ideas into clean, working software. I started out writing small C# tools to automate boring tasks, and somewhere along the way I realised that building things people actually use is the most fun part of programming.</P>
+    <p>Today I work mostly with ASP.NET Core, Entity Framework and SQL on the backend, and HTML, CSS and JavaScript on the frontend. I like clear architecture, readable code and interfaces that feel simple even when the logic behind them isn't. Recent projects include a podcast app with a layered architecture and a design-focused portfolio site.</P>
+    <p>I'm happiest in small teams where ideas move fast and everyone gets to shape the product. When I'm not coding you'll probably find me gaming, sketching game ideas in Unreal Engine or out walking with a podcast in my ears.</P>
+    <p>Right now I'm looking for projects where I can grow as a developer, especially anything involving web APIs, clean data models or a good-looking UI. Feel free to send me a message!</P>
 
     <h4 class="mt-4">Experience</h4>
     <div class="border-start border-3 border-warning ps-3 mb-3">
@@ -48,4 +51,30 @@
       }
     </div>
   </section>
+</div>
+<div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" asp-controller="Design" asp-action="SendMessage">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="messageModalLabel">Message to Ludvig Berglund</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="senderName" class="form-label">Your name</label>
+                        <input id="senderName" name="SenderName" class="form-control" placeholder="Jane Doe" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="messageText" class="form-label">Message</label>
+                        <textarea id="messageText" name="Text" class="form-control" rows="5" placeholder="Hi! I saw your profile and..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-accent">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
