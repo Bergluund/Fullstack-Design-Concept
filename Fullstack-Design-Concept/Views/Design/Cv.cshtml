@@ -3,4 +3,49 @@
 *@
 @{
 }
-<h1>cv</h1>
+@model List<ProjectDemo>
+@{ ViewData["Title"] = "Profile"; }
+
+<div class="row g-4 py-4">
+  <aside class="col-lg-4">
+    <div class="card text-center p-4">
+      <img src="~/images/default-avatar.jpg" alt="Profile-picture" />
+      <h3 class="mb-0">Ludvig Berglund</h3>
+      <p class="accent">Full-stack developer</p>
+      <p class="text-body-secondary small">Örebro, Sweden · ludvig@example.com</p>
+      <div class="mb-3">
+        <span class="badge text-bg-warning">C#</span>
+        <span class="badge text-bg-warning">ASP.NET Core</span>
+        <span class="badge text-bg-warning">SQL</span>
+      </div>
+      <a class="btn btn-accent w-100 mb-2" href="#">Send message</a>
+      <a class="btn btn-outline-secondary w-100" href="#">Edit profile</a>
+    </div>
+
+  </aside>
+  <section class="col-lg-8">
+    <h4>About me</h4>
+    <p>Placeholder text about the person.</p>
+
+    <h4 class="mt-4">Experience</h4>
+    <div class="border-start border-3 border-warning ps-3 mb-3">
+      <h6 class="mb-0">Junior developer · Company AB</h6>
+      <small class="text-body-secondary">2024 – present</small>
+      <p class="mb-0">Built internal tools in C# and SQL.</p>
+    </div>
+
+    <h4 class="mt-4">Education</h4>
+    <div class="border-start border-3 border-warning ps-3 mb-3">
+      <h6 class="mb-0">Informatics · Örebro University</h6>
+      <small class="text-body-secondary">2023 – 2026</small>
+    </div>
+
+    <h4 class="mt-4">My projects</h4>
+    <div class="row g-3">
+      @foreach (var p in Model)
+      {
+        <div class="col-md-6 col-xl-4"><partial name="_ProjectCard" model="p" /></div>
+      }
+    </div>
+  </section>
+</div>

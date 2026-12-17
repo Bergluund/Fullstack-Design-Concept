@@ -6,7 +6,7 @@ namespace Fullstack_Design_Concept.Controllers
     public class DesignController : Controller
     {
    
-        public IActionResult Cv() => View();
+        public IActionResult Cv() => View(SampleData.Projects.Take(5).ToList());
 
      
         public IActionResult Login() => View();

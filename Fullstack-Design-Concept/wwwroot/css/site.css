@@ -53,3 +53,20 @@ html {
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
+.logo {
+    height: 36px;
+}
+
+.hero-logo {
+    height: 160px;
+}
+
+
+/*Cv-page*/
+
+.profile-img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+}
