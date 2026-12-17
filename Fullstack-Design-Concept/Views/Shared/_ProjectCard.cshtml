@@ -1,17 +1,19 @@
-﻿@*
+﻿@model ProjectDemo
+@*
     istället för att ändra på tre ställen för projekt kan man enbart ändra här. 
 *@
 <div class="card h-100 shadow-sm">
-    <div class="card-img-top bg-secondary-subtle" style="height:160px"></div>
-    <div class="card-body>
+    <div src="@Model.ImageUrl" alt="@Model.Title" class="card-img-top" style="height:160px; object-fit:cover;"></div>
+    <div class="card-body">
         <h5 class="card-title">
             <a class="stretched-link text-reset text-decoration-none"
             asp-area="" asp-controller="Design" asp-action="ProjectDetails" asp-route-id="@Model.Id">@Model.Title</a>
         </h5>
-        <p class="card-text text-body-secondary">@Model.Description</p>
+        <p class="card-text text-body-secondary card-desc" >@Model.Description</p>
         @foreach (var skill in Model.Skills)
     {
         <span class="badge text-bg-warning">@skill</span>
     }
     </div>
+    <a class="btn btn-accent btn-sm" asp-controller="Design" asp-action="ProjectDetails" asp-route-id="@Model.Id">View project</a>
 </div>

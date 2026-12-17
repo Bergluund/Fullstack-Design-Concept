@@ -13,13 +13,19 @@ namespace Fullstack_Design_Concept.Controllers
         public IActionResult Messages() => View();
         public IActionResult About() => View();
 
-        public IActionResult ProjectDetails() => View();
+        //public IActionResult ProjectDetails() => View();
 
 
 
         // Exempeldata
         public IActionResult Projects() => View(SampleData.Projects);
-        public IActionResult ProjectDetails(int id) => View(SampleData.Projects.First(p => p.Id == id));
+
+        public IActionResult ProjectDetails(int id)
+        {
+            var project = SampleData.Projects.FirstOrDefault(p => p.Id == id);
+            if (project == null) return NotFound();
+            return View(project);
+        }
     }
 
 
