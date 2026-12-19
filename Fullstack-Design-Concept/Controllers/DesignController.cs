@@ -257,6 +257,25 @@ namespace Fullstack_Design_Concept.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        [HttpGet]
+        public IActionResult ChangePassword()
+        {
+            if (!SampleData.IsLoggedIn) return RedirectToAction("Login");
+            return View(new ChangePasswordDemo());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult ChangePassword(ChangePasswordDemo model)
+        {
+            if (!SampleData.IsLoggedIn) return RedirectToAction("Login");
+            if (!ModelState.IsValid) return View(model);
+
+            // Riktiga projektet: await _userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+            TempData["Success"] = "Your password has been changed.";
+            return RedirectToAction("AccountSettings", new { id = SampleData.CurrentUserId });
+        }
+
         public IActionResult Messages(int? id)
         {
             if (!SampleData.IsLoggedIn)
