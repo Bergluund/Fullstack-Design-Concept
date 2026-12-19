@@ -9,25 +9,25 @@
     <div class="col-6 col-lg-3">
         <div class="card h-100 text-center"><div class="card-body">
             <div class="display-6 text-accent">@Model.UserCount</div>
-            <div class="text-secondary">Users</div>
+            <div class="text-body-secondary">Users</div>
         </div></div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="card h-100 text-center"><div class="card-body">
             <div class="display-6 text-accent">@Model.ProjectCount</div>
-            <div class="text-secondary">Projects</div>
+            <div class="text-body-secondary">Projects</div>
         </div></div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="card h-100 text-center"><div class="card-body">
             <div class="display-6 text-accent">@Model.MessageCount</div>
-            <div class="text-secondary">Messages</div>
+            <div class="text-body-secondary">Messages</div>
         </div></div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="card h-100 text-center"><div class="card-body">
             <div class="display-6 text-accent">@Model.AvgMembersPerProject.ToString("0.0")</div>
-            <div class="text-secondary">Avg. members per project</div>
+            <div class="text-body-secondary">Avg. members per project</div>
         </div></div>
     </div>
 </div>
@@ -41,9 +41,9 @@
                 var percent = s.Count * 100 / max;
                 <div class="mb-2">
                     <div class="d-flex justify-content-between small">
-                        <span>@s.Name</span><span class="text-secondary">@s.Count users</span>
+                        <span>@s.Name</span><span class="text-body-secondary">@s.Count users</span>
                     </div>
-                    <div class="progress" style="height: 8px;">
+                    <div class="progress progress-thin">
                         <div class="progress-bar bg-accent" style="width: @percent%"></div>
                     </div>
                 </div>
@@ -54,7 +54,7 @@
         <div class="card h-100"><div class="card-body">
             <h2 class="h5 mb-3">Profiles</h2>
             <p class="mb-1">Public <span class="float-end text-accent">@Model.PublicProfiles</span></p>
-            <p class="mb-0">Private <span class="float-end text-secondary">@Model.PrivateProfiles</span></p>
+            <p class="mb-0">Private <span class="float-end text-body-secondary">@Model.PrivateProfiles</span></p>
         </div></div>
     </div>
 </div>

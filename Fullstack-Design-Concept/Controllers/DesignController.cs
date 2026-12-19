@@ -16,7 +16,7 @@ namespace Fullstack_Design_Concept.Controllers
             {
                 return View("PrivateProfile", user);
             }
-            
+
 
             // Alla kopplingar för just den här användaren
             var memberships = SampleData.ProjectMembers.Where(m => m.UserId == id).ToList();
@@ -37,11 +37,7 @@ namespace Fullstack_Design_Concept.Controllers
         public IActionResult EditProject(int id) =>
             View(SampleData.Projects.FirstOrDefault(p => p.Id == id));
 
-        public IActionResult Messages(int? id)
-        {
-            ViewData["SelectedId"] = id;
-            return View(SampleData.Messages);
-        }
+
 
         public IActionResult About() => View();
 
@@ -68,7 +64,7 @@ namespace Fullstack_Design_Concept.Controllers
                 .OrderByDescending(m => m.IsOwner)      // ägaren först
                 .Select(m => (m.User!, m.IsOwner))
                 .ToList();
-            
+
 
             var memberIds = memberships.Select(pm => pm.UserId).ToList();
 
@@ -88,7 +84,9 @@ namespace Fullstack_Design_Concept.Controllers
 
         public IActionResult Users(string? q, int[]? skillIds)
         {
-            var users = SampleData.Users.AsEnumerable();
+            var users = SampleData.Users
+    .Where(u => u.IsActive)
+    .Where(u => !SampleData.IsLoggedIn || u.Id != SampleData.CurrentUserId);
 
             if (!string.IsNullOrWhiteSpace(q))
                 users = users.Where(u => u.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
@@ -243,6 +241,7 @@ namespace Fullstack_Design_Concept.Controllers
             }
 
             SampleData.IsLoggedIn = true;
+            SampleData.CurrentUserId = user.Id;
             return RedirectToAction("Cv", new { id = user.Id });
         }
 
@@ -257,10 +256,29 @@ namespace Fullstack_Design_Concept.Controllers
             SampleData.IsLoggedIn = false;
             return RedirectToAction("Index", "Home");
         }
+
+        public IActionResult Messages(int? id)
+        {
+            if (!SampleData.IsLoggedIn)
+                return RedirectToAction("Login");
+
+            var mine = SampleData.Messages
+                .Where(m => m.RecipientId == SampleData.CurrentUserId)
+                .OrderByDescending(m => m.SentAt)
+                .ToList();
+
+            var selected = mine.FirstOrDefault(m => m.Id == id) ?? mine.FirstOrDefault();
+            if (selected != null) selected.IsRead = true;
+
+            ViewData["SelectedId"] = selected?.Id;
+            return View(mine);
+
+
+
+        }
+
+
     }
-
-
-
 
 
 }

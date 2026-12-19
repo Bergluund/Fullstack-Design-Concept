@@ -24,14 +24,14 @@
                 }
             }
 
-            <button type="submit" class="btn btn-warning w-100 mt-3">Filter</button>
+            <button type="submit" class="btn btn-accentg w-100 mt-3">Filter</button>
             <a asp-action="Users" class="btn btn-outline-secondary w-100 mt-2">Clear</a>
         </form>
     </aside>
 
     <!-- Results -->
     <section class="col-md-9">
-        <h2 class="mb-3">Find people <small class="text-secondary fs-6">(@Model.Count found)</small></h2>
+        <h2 class="mb-3">Find people <small class="text-body-secondary fs-6">(@Model.Count found)</small></h2>
 
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
             @foreach (var user in Model)
@@ -40,7 +40,7 @@
                     <div class="card h-100 text-center p-3">
                         <img src="@user.ImageUrl" class="rounded-circle mx-auto mb-2" width="80" height="80" alt="@user.Name" />
                         <h5 class="mb-0">@user.Name</h5>
-                        <p class="text-secondary small">@user.Title</p>
+                        <p class="text-body-secondary small">@user.Title</p>
                         @if (user.IsPrivate)
                         {
                             <span class="badge text-bg-secondary mb-2">Private profile</span>
@@ -51,7 +51,7 @@
                                 <span class="badge rounded-pill border border-accent text-accent me-1">@s.Name</span>
                             }
                         </div>
-                        <a asp-action="Cv" asp-route-id="@user.Id" class="btn btn-sm btn-outline-warning mt-auto">View CV</a>
+                        <a asp-action="Cv" asp-route-id="@user.Id" class="btn btn-sm btn-outline-accent mt-auto">View CV</a>
                     </div>
                 </div>
             }
@@ -59,7 +59,7 @@
 
         @if (!Model.Any())
         {
-            <p class="text-secondary mt-4">No people match your search.</p>
+            <p class="text-body-secondary mt-4">No people match your search.</p>
         }
     </section>
 </div>

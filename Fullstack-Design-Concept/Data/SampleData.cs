@@ -22,13 +22,13 @@ namespace Fullstack_Design_Concept.Data
 
         public static List<MessageDemo> Messages = new()
     {
-        new() { Id = 1, SenderName = "Emma Lind", SentAt = new DateTime(2026, 12, 17, 9, 12, 0), IsRead = false,
+        new() { Id = 1, SenderName = "Emma Lind",RecipientId = 2, SentAt = new DateTime(2026, 12, 17, 9, 12, 0), IsRead = false,
             Text = "Hi! I saw your Cat adoption app and would love to help with the frontend. Are you still looking for people?" },
-        new() { Id = 2, SenderName = "Omar Haddad", SentAt = new DateTime(2026, 12, 16, 18, 40, 0), IsRead = false,
+        new() { Id = 2, SenderName = "Omar Haddad", RecipientId = 1, SentAt = new DateTime(2026, 12, 16, 18, 40, 0), IsRead = false,
             Text = "Your profile matches what we need for our Budget tracker. Do you have time for a quick chat this week?" },
-        new() { Id = 3, SenderName = "Sara Nilsson", SentAt = new DateTime(2026, 12, 15, 14, 5, 0), IsRead = true,
+        new() { Id = 3, SenderName = "Sara Nilsson", RecipientId = 1, SentAt = new DateTime(2026, 12, 15, 14, 5, 0), IsRead = true,
             Text = "Thanks for joining the Study planner project! Our first meeting is on Monday at 10." },
-        new() { Id = 4, SenderName = "Jonas Berg", SentAt = new DateTime(2026, 12, 12, 11, 30, 0), IsRead = true,
+        new() { Id = 4, SenderName = "Jonas Berg", RecipientId = 2, SentAt = new DateTime(2026, 12, 12, 11, 30, 0), IsRead = true,
             Text = "Great work on the design so far. Could you share the logo files with the rest of the team?" }
     };
         
@@ -138,6 +138,15 @@ namespace Fullstack_Design_Concept.Data
     new() { ProjectId = 2, UserId = 6, IsOwner = false },
     new() { ProjectId = 1, UserId = 6, IsOwner = true },
 };
+        public static List<ReviewDemo> Reviews = new()
+{
+    new() { UserId = 3,  Quote = "I found my first real team project here. Two weeks later we had a working app and I had something to show in interviews." },
+    new() { UserId = 8,  Quote = "The skill matching is spot on. I posted a project looking for a designer and got three great suggestions the same day." },
+    new() { UserId = 11, Quote = "As a student it's hard to get experience. Sixfold made it easy to join projects and learn from people with more experience." },
+};
+
+
+
 
     }
     }

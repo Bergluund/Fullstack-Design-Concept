@@ -3,6 +3,9 @@
 @{ var currentUser = SampleData.IsLoggedIn
         ? SampleData.Users.FirstOrDefault(u => u.Id == SampleData.CurrentUserId)
         : null;
+
+        var unread = currentUser == null ? 0
+        : SampleData.Messages.Count(m => m.RecipientId == currentUser.Id && !m.IsRead);
 }
 
 
@@ -11,7 +14,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Fullstack_Design_Concept</title>
+    <title>@ViewData["Title"] - Sixfold</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -38,23 +41,26 @@
                             <a class="nav-link" asp-area="" asp-controller="Design" asp-action="Projects">Projects</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Design" asp-action="Messages">Messages</a>
-                        </li>
-                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Design" asp-action="About">About us</a>
-                        </li>
-                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Design" asp-action="Statistics">Statistics</a>
                         </li>
-
-
                     </ul>
-                    @if (currentUser != null)
-                    
+
+                    @if (currentUser != null)                          
 {
+           <a asp-controller="Design" asp-action="Messages"
+       class="position-relative text-body text-decoration-none fs-5" aria-label="Messages">
+        ✉
+        @if (unread > 0)
+        {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-accent">
+                @unread
+                <span class="visually-hidden">unread messages</span>
+            </span>
+        }
+    </a>         
+                    
+
+
     <div class="dropdown">
         <a class="d-flex align-items-center text-decoration-none text-body dropdown-toggle" href="#"
            role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -73,8 +79,8 @@
 else
 {
     <div class="d-flex gap-2">
-        <a class="btn btn-outline-warning btn-sm" asp-controller="Design" asp-action="Login">Log in</a>
-        <a class="btn btn-warning btn-sm" asp-controller="Design" asp-action="Register">Register</a>
+        <a class="btn btn-outline-accent btn-sm" asp-controller="Design" asp-action="Login">Log in</a>
+        <a class="btn btn-accent btn-sm" asp-controller="Design" asp-action="Register">Register</a>
     </div>
 }
 
@@ -88,16 +94,17 @@ else
         </main>
     </div>
 
-    <footer class="border-top text-muted mt-5 py-3">
-        <div class="container d-flex justify-content-between">
-           <span> &copy; 2026 - Sixfold - 
-            <a  class="link-secondary text-decoration-none" asp-area="" asp-controller="Design" asp-action="About">About us</a>
-            <a  class="link-secondary text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-            <a  class="link-secondary text-decoration-none" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-            </span>
-            <span>Contact us · Facebook · Instagram</span> 
-        </div>
-    </footer>
+  <footer class="border-top mt-5 py-3">
+    <div class="container d-flex flex-wrap justify-content-between gap-2 small text-body-secondary">
+        <span>&copy; 2026 Sixfold · A meeting place for people in IT</span>
+        <span>
+            <a class="link-secondary text-decoration-none me-2" asp-controller="Design" asp-action="About">About us</a>
+            <a class="link-secondary text-decoration-none" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            · Contact us · Facebook · Instagram
+        </span>
+    </div>
+</footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

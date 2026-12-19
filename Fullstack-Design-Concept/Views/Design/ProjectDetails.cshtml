@@ -15,7 +15,7 @@
         <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
             <h1>@Model.Title</h1>
             <div class="d-flex gap-2">
-                <button class="btn btn-outline-warning">♡ Favorite</button>
+                <button class="btn btn-outline-accent">♡ Favorite</button>
                 <a class="btn btn-outline-secondary" asp-action="EditProject" asp-route-id="@Model.Id">Edit</a>
                 <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Delete</button>
             </div>
@@ -28,7 +28,7 @@
             <div class="col-sm-6">Members: @members.Count</div>
         </div>
 
-        <div class="row g-5">
+        <aside class="row g-5">
         <div class="col-lg-8">
         <h2 class="h4">Description</h2>
         <p>@Model.Description</p>
@@ -47,7 +47,7 @@
         <h2 class="h4">Members</h2>
         @if (!members.Any())
         {
-            <p class="text-secondary">No members yet.</p>
+            <p class="text-body-secondary">No members yet.</p>
         }
         else
         {
@@ -60,7 +60,7 @@
                         <div class="small text-body text-truncate">@m.User.Name.Split(' ')[0]</div>
                         @if (m.IsOwner)
                         {
-                            <div class="small text-warning">Owner</div>
+                            <div class="small text-accent">Owner</div>
                         }
                     </a>
                 }
@@ -69,14 +69,15 @@
 
         <button class="btn btn-accent w-100 mb-4">Join project</button>
 
+        </aside>
         </div>
 
         <hr class="my-5"/>
         <h2 class="h4">Suggested people</h2>
-        <p class="text-secondary small">Users whose skills match what this project is looking for.</p>
+        <p class="text-body-secondary small">Users whose skills match what this project is looking for.</p>
         @if (!matches.Any())
         {
-            <p class="text-secondary">No matching users right now.</p>
+            <p class="text-body-secondary">No matching users right now.</p>
         }
         else
         {
@@ -89,13 +90,13 @@
                                 <img src="@m.User.ImageUrl" alt="@m.User.Name" class="avatar avatar-sm me-3" />
                                 <div class="flex-grow-1">
                                     <div class="fw-semibold">@m.User.Name</div>
-                                    <div class="small text-secondary mb-1">@m.User.Title</div>
+                                    <div class="small text-body-secondary mb-1">@m.User.Title</div>
                                     @foreach (var s in m.Matched)
                                     {
-                                        <span class="badge bg-accent text-dark me-1">@s</span>
+                                        <span class="badge text-bg-accent me-1">@s</span>
                                     }
                                 </div>
-                                <a asp-action="Cv" asp-route-id="@m.User.Id" class="btn btn-sm btn-outline-warning ms-2">View CV</a>
+                                <a asp-action="Cv" asp-route-id="@m.User.Id" class="btn btn-sm btn-outline-accent ms-2">View CV</a>
                             </div>
                         </div>
                     </div>
@@ -103,8 +104,6 @@
             </div>
         
         }
-        </aside>
-        </div>
     </section>
 </div>
 

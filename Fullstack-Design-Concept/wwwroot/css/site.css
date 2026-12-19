@@ -5,116 +5,170 @@
     color: var(--accent) !important;
 }
 
-.btn-accent {
-    background: var(--accent); color: #000; border: none;
+/* ===== Brand color ===== */
+:root {
+    --accent: #D4A017;
+    --accent-hover: #b8890f;
 }
+
+/* Text, border, background */
+.text-accent {
+    color: var(--accent) !important;
+}
+
 .border-accent {
     border-color: var(--accent) !important;
 }
-text-dark {
+
+.bg-accent {
     background-color: var(--accent) !important;
 }
 
+/* Background + dark text (badges) */
+.text-bg-accent {
+    background-color: var(--accent) !important;
+    color: #000 !important;
+}
+
+/* Links */
+.link-accent {
+    color: var(--accent) !important;
+}
+
+    .link-accent:hover {
+        color: var(--accent-hover) !important;
+    }
+
+/* Filled button */
+.btn-accent {
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    color: #000;
+}
 
     .btn-accent:hover {
-        background: #b8890f;
-    }
-
-
-
-    html {
-        font-size: 14px;
-    }
-
-    .list-group-item.active {
-        background: var(--accent);
-        border-color: var(--accent);
+        background-color: var(--accent-hover);
+        border-color: var(--accent-hover);
         color: #000;
     }
 
-    @media (min-width: 768px) {
-        html {
-            font-size: 16px;
-        }
+/* Outline button */
+.btn-outline-accent {
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+    .btn-outline-accent:hover,
+    .btn-check:checked + .btn-outline-accent {
+        background-color: var(--accent);
+        color: #000;
     }
 
-    .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-        box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-    }
+/* Active item in list-group (project sidebar, inbox) */
+.list-group-item.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+}
 
+/* ===== Base ===== */
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
     html {
-        position: relative;
-        min-height: 100%;
+        font-size: 16px;
     }
+}
 
-    .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-        color: var(--bs-secondary-color);
-        text-align: end;
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1520px;
     }
+}
 
-    .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-        text-align: start;
-    }
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--accent);
+}
 
-    .card-desc {
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
 
-    .logo {
-        height: 36px;
-    }
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
 
-    .hero-logo {
-        height: 160px;
-    }
-    /* Header */
-    .navbar-logo {
-        height: 40px;
-    }
-    /* ProjectDetails: stor bild överst */
-    .project-hero {
-        width: 100%;
-        height: 350px;
-        object-fit: cover;
-    }
-    /* Runda profilbilder */
-    .avatar {
-        object-fit: cover;
-        border-radius: 50%;
-    }
+/* ===== Logo ===== */
+.logo {
+    height: 36px;
+}
 
-    .avatar-sm {
-        width: 56px;
-        height: 56px;
-    }
+.navbar-logo {
+    height: 40px;
+}
 
-    .avatar-md {
-        width: 64px;
-        height: 64px;
-    }
-    /* Medlem under Members (bild + förnamn) */
-    .member-link {
-        width: 80px;
-    }
-    /*Cv-page*/
+.hero-logo {
+    height: 160px;
+}
 
-    .profile-img {
-        width: 140px;
-        height: 140px;
-        object-fit: cover;
-    }
+/* ===== Cards ===== */
+.card-img-cover {
+    height: 160px;
+    object-fit: cover;
+}
 
-    .avatar-nav {
-        width: 32px;
-        height: 32px;
-        border: 2px solid #D4A017;
-    }
+.card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
 
-    @media (min-width: 1600px) {
-        .container {
-            max-width: 1520px;
-        }
-    }
+/* ===== ProjectDetails ===== */
+.project-hero {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.member-link {
+    width: 80px;
+}
+
+/* ===== Avatars / profile pictures ===== */
+.avatar {
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.avatar-nav {
+    width: 32px;
+    height: 32px;
+}
+
+.avatar-sm {
+    width: 56px;
+    height: 56px;
+}
+
+.avatar-md {
+    width: 64px;
+    height: 64px;
+}
+
+.profile-img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+}
+
+/* ===== Statistics ===== */
+.progress-thin {
+    height: 8px;
+}

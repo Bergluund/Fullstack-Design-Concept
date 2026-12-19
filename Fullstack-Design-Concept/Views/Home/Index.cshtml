@@ -1,11 +1,13 @@
 ﻿@model List<ProjectDemo>
 @{
+    var reviews = (List<(UserDemo User, string Quote)>)ViewBag.Reviews;
     ViewData["Title"] = "Home";
+    
 }
 
 <section class="py-5">
 <h1 class="display-5 fw-bold"><img src="~/images/sixfold-logo.svg" alt="Sixfold" class="hero-logo"/></h1>
-     <h2><span class="accent">Explore projects for you</span><h2>
+     <h2><span class="text-accent">Explore projects for you</span></h2>
 <p class="lead text-body-secondary">A meeting place for people in IT and informatics. Discover projects, show what you've built and team up with like-minded people who want to create something together. </p>
 </section>
 
@@ -40,9 +42,37 @@
 <div class="text-center mb-5">
     <a class="btn btn-accent btn-lg" asp-area="" asp-controller="Design" asp-action="Projects">See more projects -></a>
 </div>
+<section class="my-5">
+    <h2 class="text-center mb-4">What our users say</h2>
+    <div class="row g-4">
+        @foreach (var t in reviews)
+        {
+            <div class="col-md-4">
+                <figure class="card h-100 mb-0">
+                    <div class="card-body d-flex flex-column">
+                        <blockquote class="blockquote fs-6 flex-grow-1">
+                            <p>“@t.Quote”</p>
+                        </blockquote>
+                        <figcaption class="d-flex align-items-center mt-3">
+                            <img src="@t.User.ImageUrl" alt="" class="avatar avatar-sm me-3" />
+                            <div>
+                                <div class="fw-semibold">@t.User.Name</div>
+                                <div class="small text-body-secondary">@t.User.Title</div>
+                            </div>
+                        </figcaption>
+                    </div>
+                </figure>
+            </div>
+        }
+    </div>
+</section>
+
+
+
+
 
 <section class="py-4 border-top">
     <h2>About us</h2>
     <p class="text-body-secondary">Six students, one idea: a place where projects and people find each other. Five years later, Sixfold is where creators share their work, find teammates and try something new.</p>
-    <a class="btn btn-outline-warning" asp-controller="Design" asp-action="About">Read our story</a>
+    <a class="btn btn-outline-accent" asp-controller="Design" asp-action="About">Read our story</a>
 </section>
