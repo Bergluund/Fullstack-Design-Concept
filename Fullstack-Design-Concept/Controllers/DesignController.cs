@@ -12,6 +12,12 @@ namespace Fullstack_Design_Concept.Controllers
             var user = SampleData.Users.FirstOrDefault(u => u.Id == id);
             if (user == null) return NotFound();
 
+            if (user.IsPrivate && !SampleData.IsLoggedIn)
+            {
+                return View("PrivateProfile", user);
+            }
+            
+
             // Alla kopplingar för just den här användaren
             var memberships = SampleData.ProjectMembers.Where(m => m.UserId == id).ToList();
 
@@ -31,7 +37,6 @@ namespace Fullstack_Design_Concept.Controllers
         public IActionResult EditProject(int id) =>
             View(SampleData.Projects.FirstOrDefault(p => p.Id == id));
 
-        public IActionResult Login() => View();
         public IActionResult Messages(int? id)
         {
             ViewData["SelectedId"] = id;
@@ -51,6 +56,33 @@ namespace Fullstack_Design_Concept.Controllers
         {
             var project = SampleData.Projects.FirstOrDefault(p => p.Id == id);
             if (project == null) return NotFound();
+            var memberships = SampleData.ProjectMembers.Where(pm => pm.ProjectId == id).ToList();
+
+            ViewBag.Members = memberships
+                .Select(pm => new
+                {
+                    User = SampleData.Users.FirstOrDefault(u => u.Id == pm.UserId),
+                    pm.IsOwner
+                })
+                .Where(m => m.User != null)
+                .OrderByDescending(m => m.IsOwner)      // ägaren först
+                .Select(m => (m.User!, m.IsOwner))
+                .ToList();
+            
+
+            var memberIds = memberships.Select(pm => pm.UserId).ToList();
+
+            ViewBag.Matches = SampleData.Users
+                .Where(u => u.IsActive && !u.IsPrivate && !memberIds.Contains(u.Id))
+                .Select(u => (User: u,
+                              Matched: u.Skills.Select(s => s.Name)
+                                               .Intersect(project.Skills, StringComparer.OrdinalIgnoreCase)
+                                               .ToList()))
+                .Where(x => x.Matched.Any())
+                .OrderByDescending(x => x.Matched.Count)
+                .Take(4)
+                .ToList();
+
             return View(project);
         }
 
@@ -100,6 +132,7 @@ namespace Fullstack_Design_Concept.Controllers
                 Name = user.Name,
                 Title = user.Title,
                 Address = user.Address,
+                AboutMe = user.AboutMe,
                 ImageUrl = user.ImageUrl,
                 IsPrivate = user.IsPrivate,
                 SelectedSkillIds = user.Skills.Select(s => s.Id).ToList()
@@ -148,6 +181,7 @@ namespace Fullstack_Design_Concept.Controllers
             user.Name = model.Name;
             user.Title = model.Title;
             user.Address = model.Address;
+            user.AboutMe = model.AboutMe;
             user.ImageUrl = model.ImageUrl;
             user.IsPrivate = model.IsPrivate;
             user.Skills = SampleData.Skills.Where(s => model.SelectedSkillIds.Contains(s.Id)).ToList();
@@ -183,9 +217,46 @@ namespace Fullstack_Design_Concept.Controllers
             return View(model);
         }
 
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View(new LoginDemo());
+        }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Login(LoginDemo model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
 
+            // Demo: kolla bara att e-posten finns bland exempelanvändarna.
+            // I det riktiga projektet: SignInManager.PasswordSignInAsync(...)
+            var user = SampleData.Users.FirstOrDefault(u =>
+                u.Email.Equals(model.Email, StringComparison.OrdinalIgnoreCase));
 
+            if (user == null)
+            {
+                // Fel som inte hör till ett visst fält -> visas i validation-summary
+                ModelState.AddModelError(string.Empty, "Invalid email or password");
+                return View(model);
+            }
+
+            SampleData.IsLoggedIn = true;
+            return RedirectToAction("Cv", new { id = user.Id });
+        }
+
+        public IActionResult AccountSettings(int id = 1)
+        {
+            var user = SampleData.Users.FirstOrDefault(u => u.Id == id);
+            if (user == null) return NotFound();
+            return View(user);
+        }
+        public IActionResult Logout()
+        {
+            SampleData.IsLoggedIn = false;
+            return RedirectToAction("Index", "Home");
+        }
     }
 
 

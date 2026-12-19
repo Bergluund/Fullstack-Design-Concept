@@ -1,40 +1,110 @@
 ﻿@model ProjectDemo
-@{ ViewData["Title"] = "Project"; }
+@{
+    ViewData["Title"] = Model.Title;
+    var members = (List<(UserDemo User, bool IsOwner)>)ViewBag.Members;
+    var matches = (List<(UserDemo User, List<string> Matched)>)ViewBag.Matches;
+}
 
-<div class="row g-4 py-4">
-  <partial name="_ProjectSidebar" />
+<div class="row justify-content-center py-4">
+    <section class="col-12">
 
-  <section class="col-lg-9">
-      <img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid rounded mb-4" style="width:100%; height:350px; object-fit:cover;" > 
+        <a asp-action="Projects" class="link-secondary text-decoration-none d-block mb-3">← Back to projects</a>
 
-    <div class="d-flex justify-content-between align-items-start">
-      <h1>@Model.Title</h1>
-        <div class="d-flex gap-2">
-             <button class="btn btn-outline-warning">♡ Favorite</button>
-            <a class="btn btn-outline-secondary" asp-action="EditProject" asp-route-id="@Model.Id">Edit</a>
-             <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Delete</button>
+        <img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid rounded mb-4 project-hero" />
+
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <h1>@Model.Title</h1>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-warning">♡ Favorite</button>
+                <a class="btn btn-outline-secondary" asp-action="EditProject" asp-route-id="@Model.Id">Edit</a>
+                <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Delete</button>
+            </div>
         </div>
-    </div>
 
-    <div class="row text-body-secondary mb-4">
-      <div class="col-sm-6">Start: 2026-12-01</div>
-      <div class="col-sm-6">End: 2027-01-15</div>
-      <div class="col-sm-6">Status: <span class="badge text-bg-success">Active</span></div>
-      <div class="col-sm-6">Members: 4</div>
-    </div>
+        <div class="row text-body-secondary mb-4">
+            <div class="col-sm-6">Start: 2026-12-01</div>
+            <div class="col-sm-6">End: 2027-01-15</div>
+            <div class="col-sm-6">Status: <span class="badge text-bg-success">Active</span></div>
+            <div class="col-sm-6">Members: @members.Count</div>
+        </div>
 
-    <h4>Description</h4>
-    <p>@Model.Description</p>
+        <div class="row g-5">
+        <div class="col-lg-8">
+        <h2 class="h4">Description</h2>
+        <p>@Model.Description</p>
 
-   <h4 class="mt-4">Wanted skills</h4>
+        <h2 class="h4 mt-4">Wanted skills</h2>
         <div class="mb-4">
             @foreach (var skill in Model.Skills)
             {
-                <span class="badge text-bg-warning">@skill</span>
+                <span class="badge text-bg-accent">@skill</span>
             }
         </div>
 
-        <button class="btn btn-accent">Join project</button>
+        </div>
+
+        <aside class="col-lg-4">
+        <h2 class="h4">Members</h2>
+        @if (!members.Any())
+        {
+            <p class="text-secondary">No members yet.</p>
+        }
+        else
+        {
+            <div class="d-flex flex-wrap gap-3 mb-4">
+                @foreach (var m in members)
+                {
+                    <a asp-action="Cv" asp-route-id="@m.User.Id" class="member-link text-decoration-none text-center" >
+                        <img src="@m.User.ImageUrl" alt="@m.User.Name"
+                             class="avatar avatar-md mb-1 @(m.IsOwner ? "border border-3 border-accent" : "")" />
+                        <div class="small text-body text-truncate">@m.User.Name.Split(' ')[0]</div>
+                        @if (m.IsOwner)
+                        {
+                            <div class="small text-warning">Owner</div>
+                        }
+                    </a>
+                }
+            </div>
+        }
+
+        <button class="btn btn-accent w-100 mb-4">Join project</button>
+
+        </div>
+
+        <hr class="my-5"/>
+        <h2 class="h4">Suggested people</h2>
+        <p class="text-secondary small">Users whose skills match what this project is looking for.</p>
+        @if (!matches.Any())
+        {
+            <p class="text-secondary">No matching users right now.</p>
+        }
+        else
+        {
+            <div class="row g-3 mb-4">
+                @foreach (var m in matches)
+                {
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <div class="card h-100">
+                            <div class="card-body d-flex align-items-center">
+                                <img src="@m.User.ImageUrl" alt="@m.User.Name" class="avatar avatar-sm me-3" />
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold">@m.User.Name</div>
+                                    <div class="small text-secondary mb-1">@m.User.Title</div>
+                                    @foreach (var s in m.Matched)
+                                    {
+                                        <span class="badge bg-accent text-dark me-1">@s</span>
+                                    }
+                                </div>
+                                <a asp-action="Cv" asp-route-id="@m.User.Id" class="btn btn-sm btn-outline-warning ms-2">View CV</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        
+        }
+        </aside>
+        </div>
     </section>
 </div>
 

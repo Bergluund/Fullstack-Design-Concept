@@ -20,7 +20,7 @@
       <div class="mb-3">
                 @foreach (var s in user.Skills)
                 {
-                    <span class="badge rounded-pill border border-warning text-warning me-1">@s.Name</span>
+                    <span class="badge rounded-pill border bg-accent text-dark text-accent me-1">@s.Name</span>
                 }
       </div>
       <a class="btn btn-accent w-100 mb-2" data-bs-toggle="modal" data-bs-target="#messageModal">Send message</a>
@@ -30,13 +30,10 @@
   </aside>
   <section class="col-lg-8">
     <h4>About me</h4>
-    <p>I'm a full-stack developer based in Örebro who enjoys turning messy ideas into clean, working software. I started out writing small C# tools to automate boring tasks, and somewhere along the way I realised that building things people actually use is the most fun part of programming.</P>
-    <p>Today I work mostly with ASP.NET Core, Entity Framework and SQL on the backend, and HTML, CSS and JavaScript on the frontend. I like clear architecture, readable code and interfaces that feel simple even when the logic behind them isn't. Recent projects include a podcast app with a layered architecture and a design-focused portfolio site.</P>
-    <p>I'm happiest in small teams where ideas move fast and everyone gets to shape the product. When I'm not coding you'll probably find me gaming, sketching game ideas in Unreal Engine or out walking with a podcast in my ears.</P>
-    <p>Right now I'm looking for projects where I can grow as a developer, especially anything involving web APIs, clean data models or a good-looking UI. Feel free to send me a message!</P>
+    <p>@user.AboutMe</p>
 
     <h4 class="mt-4">Experience</h4>
-    <div class="border-start border-3 border-warning ps-3 mb-3">
+    <div class="border-start border-3 border-accent ps-3 mb-3">
       <h6 class="mb-0">Junior developer · Company AB</h6>
       <small class="text-body-secondary">2024 – present</small>
       <p class="mb-0">Built internal tools in C# and SQL.</p>
@@ -63,7 +60,7 @@
 
                 @if (ownedIds.Contains(p.Id))
                 {
-                    <span class="badge text-bg-warning position-absolute top-0 start-0 m-2 shadow">Owner</span>
+                    <span class="badge text-bg-accent position-absolute top-0 start-0 m-2 shadow">Owner</span>
                 }
                 else
                 {

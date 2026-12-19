@@ -15,6 +15,10 @@ namespace Fullstack_Design_Concept.Models
         [StringLength(100)]
         public string Address { get; set; } = "";
 
+        [StringLength(1000)]
+        [Display(Name = "About me")]
+         public string AboutMe { get; set; } = "";
+
         [Url(ErrorMessage = "Enter a valid URL")]
         [Display(Name = "Image URL")]
         public string ImageUrl { get; set; } = "";

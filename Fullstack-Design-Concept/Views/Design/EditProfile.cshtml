@@ -39,6 +39,12 @@
                             <label asp-for="Address" class="form-label"></label>
                             <input asp-for="Address" class="form-control" />
                         </div>
+                        <div class="col-12">
+    <label asp-for="AboutMe" class="form-label"></label>
+    <textarea asp-for="AboutMe" class="form-control" rows="5"
+              placeholder="Tell others who you are and what you want to work on"></textarea>
+    <span asp-validation-for="AboutMe" class="text-danger small"></span>
+        </div> 
                     </div>
 
                     <div class="form-check mt-3">
@@ -54,7 +60,7 @@
 
                     @foreach (var group in skills.GroupBy(s => s.Category))
                     {
-                        <h3 class="h6 text-warning mt-3">@group.Key</h3>
+                        <h3 class="h6 text-accent mt-3">@group.Key</h3>
                         <div class="d-flex flex-wrap gap-2">
                             @foreach (var s in group)
                             {

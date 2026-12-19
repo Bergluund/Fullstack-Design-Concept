@@ -1,4 +1,12 @@
-﻿<!DOCTYPE html>
+﻿@using Fullstack_Design_Concept.Data
+
+@{ var currentUser = SampleData.IsLoggedIn
+        ? SampleData.Users.FirstOrDefault(u => u.Id == SampleData.CurrentUserId)
+        : null;
+}
+
+
+<!DOCTYPE html>
 <html lang="en" data-bs-theme="dark"> 
 <head>
     <meta charset="utf-8" />
@@ -11,16 +19,16 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-lg navbar-toggleable-lg  border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand"  asp-controller="Home" asp-action="Index"><img src="~/images/sixfold-logo.svg" alt="Logo" class="logo"/> </a>
+        <nav class="navbar navbar-expand-lg navbar-toggleable-lg  border-bottom box-shadow mb-3 py-3">
+            <div class="container">
+                <a class="navbar-brand"  asp-controller="Home" asp-action="Index"><img src="~/images/sixfold-logo.svg" alt="Logo" class="navbar-logo" /> </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
+                    <ul class="navbar-nav flex-grow-1 gap-lg-3">
+                        <li class="nav-item ">
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
@@ -29,23 +37,47 @@
                          <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Design" asp-action="Projects">Projects</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Design" asp-action="Messages">Messages</a>
+                        </li>
                          <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Design" asp-action="About">About us</a>
                         </li>
                          <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
-                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Design" asp-action="Messages">Messages</a>
-                        </li>
                         <li class="nav-item">
-                            <a class="nav-link asp-area="" asp-controller="Design" asp-action="Statistics">Statistics</a>
+                            <a class="nav-link" asp-area="" asp-controller="Design" asp-action="Statistics">Statistics</a>
                         </li>
 
 
                     </ul>
-                  @*  <button id="themeToggle" class="btn btn-outline-secondary btn.sm me-2">☀️ / 🌙</button> *@
-                   <a class="btn btn-accent btn-sm" href="#">Log out</a>
+                    @if (currentUser != null)
+                    
+{
+    <div class="dropdown">
+        <a class="d-flex align-items-center text-decoration-none text-body dropdown-toggle" href="#"
+           role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="@currentUser.ImageUrl" alt="" class="avatar avatar-nav me-2 border border-2 border-accent" />
+            <span>@currentUser.Name</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" asp-controller="Design" asp-action="Cv" asp-route-id="@currentUser.Id">My profile</a></li>
+            <li><a class="dropdown-item" asp-controller="Design" asp-action="EditProfile" asp-route-id="@currentUser.Id">Edit profile</a></li>
+            <li><a class="dropdown-item" asp-controller="Design" asp-action="AccountSettings" asp-route-id="@currentUser.Id">Account settings</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item text-danger" asp-controller="Design" asp-action="Logout">Log out</a></li>
+        </ul>
+    </div>
+}
+else
+{
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-warning btn-sm" asp-controller="Design" asp-action="Login">Log in</a>
+        <a class="btn btn-warning btn-sm" asp-controller="Design" asp-action="Register">Register</a>
+    </div>
+}
+
                 </div>
             </div>
         </nav>

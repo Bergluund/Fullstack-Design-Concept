@@ -4,6 +4,10 @@ namespace Fullstack_Design_Concept.Data
 {
     public static class SampleData
     {
+
+        public static bool IsLoggedIn = false;
+        public static int CurrentUserId = 1;
+
         public static List<ProjectDemo> Projects = new()
     {
         new() { Id = 1, Title = "Cat adoption app", Description = "A web app that matches cats in shelters with new owners. Users create a profile with their home situation and preferences, and the app suggests cats that fit. Shelters can publish cats, update their status and chat with interested owners.", ImageUrl = "https://picsum.photos/seed/cats/600/400", Skills = new() { "C#", "SQL" } },
@@ -44,72 +48,73 @@ namespace Fullstack_Design_Concept.Data
         public static List<UserDemo> Users = new()
      {
          new() { Id = 1, Name = "Emma Lind", Title = "Frontend developer",
-            Email = "emma.lind@example.com", Address = "Örebro, Sweden",
+            Email = "emma.lind@example.com", Address = "Örebro, Sweden", AboutMe = "Frontend developer who loves turning designs into fast, accessible interfaces. I enjoy working closely with designers and I'm looking for projects where UX really matters.",
             ImageUrl = "https://i.pravatar.cc/150?img=5",
             Skills = new() { Skills[1], Skills[3], Skills[7] } },
 
     new() { Id = 2, Name = "Omar Haddad", Title = "Backend developer",
-            Email = "omar.haddad@example.com", Address = "Stockholm, Sweden",
+            Email = "omar.haddad@example.com", Address = "Stockholm, Sweden", AboutMe = "Backend developer focused on APIs and databases. I like clean architecture, good tests and solving tricky performance problems. Happy to mentor juniors.",
             ImageUrl = "https://i.pravatar.cc/150?img=12",
             Skills = new() { Skills[0], Skills[2], Skills[4] } },
 
     new() { Id = 3, Name = "Sara Nilsson", Title = "Fullstack student",
-            Email = "sara.nilsson@example.com", Address = "Västerås, Sweden",
+            Email = "sara.nilsson@example.com", Address = "Västerås, Sweden", AboutMe = "Fullstack student in my final year. I've built a few small web apps with ASP.NET Core and React and want to join a real team project to learn more.",
             ImageUrl = "https://i.pravatar.cc/150?img=9",
             Skills = new() { Skills[0], Skills[1], Skills[5], Skills[6] } },
 
     new() { Id = 4, Name = "Jonas Berg", Title = "UX designer",
-            Email = "jonas.berg@example.com", Address = "Uppsala, Sweden",
+            Email = "jonas.berg@example.com", Address = "Uppsala, Sweden", AboutMe = "UX designer who starts every project with the user. I do research, wireframes and prototypes in Figma, and I'm curious about how developers work.",
             ImageUrl = "https://i.pravatar.cc/150?img=15", IsPrivate = true,
             Skills = new() { Skills[7] } },
 
     new() { Id = 5, Name = "Lina Karlsson", Title = "Data engineer",
-            Email = "lina.karlsson@example.com", Address = "Göteborg, Sweden",
+            Email = "lina.karlsson@example.com", Address = "Göteborg, Sweden", AboutMe = "Data engineer who builds pipelines and reports. I enjoy making messy data useful and I'm interested in projects with statistics or dashboards.",
             ImageUrl = "https://i.pravatar.cc/150?img=20",
-            Skills = new() { Skills[0], Skills[4], Skills[5] } },
+            Skills = new() { Skills[0], Skills[4], Skills[5] } }, 
 
     new() { Id = 6, Name = "Ali Rahimi", Title = "Mobile developer",
-            Email = "ali.rahimi@example.com", Address = "Malmö, Sweden",
+            Email = "ali.rahimi@example.com", Address = "Malmö, Sweden", AboutMe = "Mobile developer building apps for iOS and Android. I care about smooth animations and offline support, and I'm keen to try more web development.",
             ImageUrl = "https://i.pravatar.cc/150?img=33",
             Skills = new() { Skills[1], Skills[3], Skills[6] } },
 
     new() { Id = 7, Name = "Maja Ek", Title = "UI/UX designer",
-            Email = "maja.ek@example.com", Address = "Linköping, Sweden",
+            Email = "maja.ek@example.com", Address = "Linköping, Sweden", AboutMe = "UI/UX designer with a love for clean layouts and strong colours. I create design systems and like to stay involved all the way to launch.",
             ImageUrl = "https://i.pravatar.cc/150?img=25", IsPrivate = true,
             Skills = new() { Skills[7], Skills[1] } },
 
     new() { Id = 8, Name = "Erik Johansson", Title = ".NET developer",
-            Email = "erik.johansson@example.com", Address = "Karlstad, Sweden",
+            Email = "erik.johansson@example.com", Address = "Karlstad, Sweden", AboutMe = ".NET developer with a few years of experience in C# and SQL Server. I like Entity Framework, well-structured code and helping teams ship on time.",
             ImageUrl = "https://i.pravatar.cc/150?img=52",
             Skills = new() { Skills[0], Skills[2], Skills[4], Skills[6] } },
 
-    new() { Id = 9, Name = "Nora Svensson", Title = "Computer science student",
-            Email = "nora.svensson@example.com", Address = "Örebro, Sweden",
+    new() { Id = 9, Name = "Nora Svensson", Title = "Computer science student", 
+            Email = "nora.svensson@example.com", Address = "Örebro, Sweden", AboutMe = "Computer science student interested in algorithms and backend development. Looking for a first project where I can contribute and learn from others.",
             ImageUrl = "https://i.pravatar.cc/150?img=44",
             Skills = new() { Skills[1], Skills[5] } },
 
      new() { Id = 10, Name = "Viktor Holm", Title = "DevOps engineer",
-            Email = "viktor.holm@example.com", Address = "Umeå, Sweden",
+            Email = "viktor.holm@example.com", Address = "Umeå, Sweden", AboutMe = "DevOps engineer who automates everything. I set up CI/CD, Docker and cloud hosting, and I enjoy helping teams deploy with confidence.",
             ImageUrl = "https://i.pravatar.cc/150?img=59",
             Skills = new() { Skills[6], Skills[4], Skills[0] } },
 
     new() { Id = 11, Name = "Hanna Lund", Title = "Frontend student",
-            Email = "hanna.lund@example.com", Address = "Jönköping, Sweden",
+            Email = "hanna.lund@example.com", Address = "Jönköping, Sweden", AboutMe = "Frontend student who enjoys HTML, CSS and JavaScript. I'm building my portfolio and would love to work on a project with a real design.",
             ImageUrl = "https://i.pravatar.cc/150?img=47",
             Skills = new() { Skills[1], Skills[3], Skills[7] } },
 
     new() { Id = 12, Name = "Samir Ahmed", Title = "Fullstack developer",
-            Email = "samir.ahmed@example.com", Address = "Örebro, Sweden",
+            Email = "samir.ahmed@example.com", Address = "Örebro, Sweden", AboutMe = "Fullstack developer comfortable in both C# and JavaScript. I like taking a feature from idea to database and I'm always up for a hackathon.",
             ImageUrl = "https://i.pravatar.cc/150?img=60",
             Skills = new() { Skills[0], Skills[1], Skills[2], Skills[3], Skills[4] } },
 
     new() { Id = 13, Name = "Elin Persson", Title = "Database administrator",
-            Email = "elin.persson@example.com", Address = "Sundsvall, Sweden",
+            Email = "elin.persson@example.com", Address = "Sundsvall, Sweden", AboutMe = "Database administrator who keeps data safe and fast. I design schemas, write efficient queries and enjoy reviewing data models.",
+
             ImageUrl = "https://i.pravatar.cc/150?img=32", IsPrivate = true,
             Skills = new() { Skills[4], Skills[5] } },
 
     new() { Id = 14, Name = "Oskar Nyberg", Title = "Game developer",
-            Email = "oskar.nyberg@example.com", Address = "Luleå, Sweden",
+            Email = "oskar.nyberg@example.com", Address = "Luleå, Sweden", AboutMe = "Game developer working in Unity and C#. I like creative projects and want to see how my skills fit in web development.",
             ImageUrl = "https://i.pravatar.cc/150?img=68",
             Skills = new() { Skills[0], Skills[6] } },
 
