@@ -1,0 +1,65 @@
+﻿@model List<UserDemo>
+@{
+    ViewData["Title"] = "Find people";
+    var skills = (List<SkillDemo>)ViewBag.Skills;
+    var selected = (int[])ViewBag.SelectedSkills;
+}
+
+<div class="row g-4">
+    <!-- Sidebar -->
+    <aside class="col-md-3">
+        <form method="get" asp-action="Users">
+            <input type="text" name="q" value="@ViewBag.Query" class="form-control mb-3" placeholder="Search name or title..." />
+
+            @foreach (var group in skills.GroupBy(s => s.Category))
+            {
+                <h6 class="text-warning mt-3">@group.Key</h6>
+                @foreach (var skill in group)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="skillIds" value="@skill.Id"
+                               id="skill-@skill.Id" @(selected.Contains(skill.Id) ? "checked" : "") />
+                        <label class="form-check-label" for="skill-@skill.Id">@skill.Name</label>
+                    </div>
+                }
+            }
+
+            <button type="submit" class="btn btn-warning w-100 mt-3">Filter</button>
+            <a asp-action="Users" class="btn btn-outline-secondary w-100 mt-2">Clear</a>
+        </form>
+    </aside>
+
+    <!-- Results -->
+    <section class="col-md-9">
+        <h2 class="mb-3">Find people <small class="text-secondary fs-6">(@Model.Count found)</small></h2>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+            @foreach (var user in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 text-center p-3">
+                        <img src="@user.ImageUrl" class="rounded-circle mx-auto mb-2" width="80" height="80" alt="@user.Name" />
+                        <h5 class="mb-0">@user.Name</h5>
+                        <p class="text-secondary small">@user.Title</p>
+                        @if (user.IsPrivate)
+                        {
+                            <span class="badge text-bg-secondary mb-2">Private profile</span>
+                        }
+                        <div class="mb-3">
+                            @foreach (var s in user.Skills)
+                            {
+                                <span class="badge rounded-pill border border-warning text-warning me-1">@s.Name</span>
+                            }
+                        </div>
+                        <a asp-action="Cv" asp-route-id="@user.Id" class="btn btn-sm btn-outline-warning mt-auto">View CV</a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <p class="text-secondary mt-4">No people match your search.</p>
+        }
+    </section>
+</div>

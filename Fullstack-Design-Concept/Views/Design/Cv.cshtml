@@ -5,18 +5,23 @@
 }
 @model List<ProjectDemo>
 @{ ViewData["Title"] = "Profile"; }
+@{
+    var ownedIds = (List<int>)ViewBag.OwnedIds;
+    var user = (UserDemo)ViewBag.User;
+}
 
 <div class="row g-4 py-4">
   <aside class="col-lg-4">
     <div class="card text-center p-4">
-      <img src="~/images/default-avatar.jpg" alt="Profile-picture" />
-      <h3 class="mb-0">Ludvig Berglund</h3>
-      <p class="accent">Full-stack developer</p>
-      <p class="text-body-secondary small">Örebro, Sweden · ludvig@example.com</p>
+            <img src=@user.ImageUrl alt="Profile-picture" />
+            <h3 class="mb-0">@user.Name</h3>
+            <p class="accent">@user.Title</p>
+            <p class="text-body-secondary small">@user.Address · @user.Email</p>
       <div class="mb-3">
-        <span class="badge text-bg-warning">C#</span>
-        <span class="badge text-bg-warning">ASP.NET Core</span>
-        <span class="badge text-bg-warning">SQL</span>
+                @foreach (var s in user.Skills)
+                {
+                    <span class="badge rounded-pill border border-warning text-warning me-1">@s.Name</span>
+                }
       </div>
       <a class="btn btn-accent w-100 mb-2" data-bs-toggle="modal" data-bs-target="#messageModal">Send message</a>
       <a class="btn btn-outline-secondary w-100" href="#">Edit profile</a>
@@ -44,10 +49,28 @@
     </div>
 
     <h4 class="mt-4">My projects</h4>
+        @if (!Model.Any())
+        {
+            <p class="text-secondary">No projects yet.</p>
+        }
+
     <div class="row g-3">
       @foreach (var p in Model)
       {
-        <div class="col-md-6 col-xl-4"><partial name="_ProjectCard" model="p" /></div>
+        <div class="col-md-6 col-xl-4">
+                    <div class="position-relative h-100">
+                        <partial name="_ProjectCard" model="p" />
+
+                @if (ownedIds.Contains(p.Id))
+                {
+                    <span class="badge text-bg-warning position-absolute top-0 start-0 m-2 shadow">Owner</span>
+                }
+                else
+                {
+                    <span class="badge text-bg-secondary position-absolute top-0 start-0 m-2 shadow">Member</span>
+                }
+                </div>
+                </div>
       }
     </div>
   </section>
