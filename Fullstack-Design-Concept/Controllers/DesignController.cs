@@ -205,9 +205,13 @@ namespace Fullstack_Design_Concept.Controllers
         }
 
         [HttpGet]
-        public IActionResult EditProfile(int id = 1)
+        public IActionResult EditProfile()
         {
-            var user = SampleData.Users.FirstOrDefault(u => u.Id == id);
+
+            if (!SampleData.IsLoggedIn) return RedirectToAction("Login");
+
+            var user = SampleData.Users.FirstOrDefault(u => u.Id == SampleData.CurrentUserId);
+
             if (user == null) return NotFound();
 
             var model = new EditProfileDemo
@@ -230,6 +234,10 @@ namespace Fullstack_Design_Concept.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult EditProfile(EditProfileDemo model)
         {
+
+            if (!SampleData.IsLoggedIn || model.Id != SampleData.CurrentUserId)
+                return StatusCode(403);
+
             var user = SampleData.Users.FirstOrDefault(u => u.Id == model.Id);
             if (user == null) return NotFound();
 

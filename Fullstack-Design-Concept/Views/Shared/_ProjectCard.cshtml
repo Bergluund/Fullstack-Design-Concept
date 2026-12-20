@@ -1,15 +1,26 @@
 ﻿@model ProjectDemo
+
 @*
-    istället för att ändra på tre ställen för projekt kan man enbart ändra här. 
+    Partial view for one project card. Used on the start page, 
+    Projects and CV, so a change here updates the card everywhere.
+    Usage: <partial name="_ProjectCard" model="project" />
+
+
+    ///kan behöver ändra model="project till den vi har i grupprojektet"
+
 *@
 <div class="card h-100 shadow-sm">
-    <img src="@Model.ImageUrl" alt="@Model.Title" class="card-img-top" />
+    <img src="@Model.ImageUrl" alt="@Model.Title" class="card-img-top card-img-cover" />
     <div class="card-body">
+
+        @* stretched-link makes the whole card clickable, not just the title. *@
         <h5 class="card-title">
             <a class="stretched-link text-reset text-decoration-none"
             asp-area="" asp-controller="Design" asp-action="ProjectDetails" asp-route-id="@Model.Id">@Model.Title</a>
         </h5>
         <p class="card-text text-body-secondary card-desc" >@Model.Description</p>
+
+        @* One badge per skill, so users can see at a glance what the project needs. *@
         @foreach (var skill in Model.Skills)
     {
         <span class="badge text-bg-accent">@skill</span>

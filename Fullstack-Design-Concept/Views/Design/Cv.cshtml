@@ -1,9 +1,11 @@
-﻿
+﻿@using Fullstack_Design_Concept.Data
+
 @model List<ProjectDemo>
 @{ ViewData["Title"] = "Profile"; }
 @{
     var ownedIds = (List<int>)ViewBag.OwnedIds;
     var user = (UserDemo)ViewBag.User;
+    var isMe = SampleData.IsLoggedIn && user.Id == SampleData.CurrentUserId;
 }
 <a asp-action="Users" class="link-secondary text-decoration-none d-block mb-3">← Back to users</a>
 
@@ -21,8 +23,14 @@
                     <span class="badge rounded-pill border text-bg-accent text-accent me-1">@s.Name</span>
                 }
       </div>
-      <a class="btn btn-accent w-100 mb-2" data-bs-toggle="modal" data-bs-target="#messageModal">Send message</a>
-      <a class="btn btn-outline-secondary w-100" href="#">Edit profile</a>
+      @if (isMe)
+{
+    <a class="btn btn-outline-secondary w-100" asp-action="EditProfile">Edit profile</a>
+}
+else
+{
+    <a class="btn btn-accent w-100 mb-2" data-bs-toggle="modal" data-bs-target="#messageModal">Send message</a>
+}
     </div>
 
   </aside>
