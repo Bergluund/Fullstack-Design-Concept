@@ -1,4 +1,6 @@
-﻿@model ProjectDemo
+﻿@using Fullstack_Design_Concept.Data
+
+@model ProjectDemo
 @{
     ViewData["Title"] = Model.Title;
     var members = (List<(UserDemo User, bool IsOwner)>)ViewBag.Members;
@@ -16,8 +18,14 @@
             <h1>@Model.Title</h1>
             <div class="d-flex gap-2">
                 <button class="btn btn-outline-accent">♡ Favorite</button>
-                <a class="btn btn-outline-secondary" asp-action="EditProject" asp-route-id="@Model.Id">Edit</a>
+                @if ((bool)ViewBag.IsOwner)
+                {
+                    <a class="btn btn-outline-secondary" asp-action="EditProject" asp-route-id="@Model.Id">Edit</a>
                 <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Delete</button>
+                
+                }
+
+
             </div>
         </div>
 
@@ -67,7 +75,24 @@
             </div>
         }
 
-        <button class="btn btn-accent w-100 mb-4">Join project</button>
+        @if (!SampleData.IsLoggedIn)
+{
+    <a asp-action="Login" class="btn btn-accent w-100 mb-4">Log in to join</a>
+}
+else if ((bool)ViewBag.IsOwner)
+{
+    <p class="text-secondary text-center mb-4">You own this project</p>
+}
+else if ((bool)ViewBag.IsMember)
+{
+    <button class="btn btn-outline-danger w-100 mb-4" data-bs-toggle="modal" data-bs-target="#leaveModal">Leave project</button>
+}
+else
+{
+    <form method="post" asp-action="JoinProject" asp-route-id="@Model.Id">
+        <button type="submit" class="btn btn-accent w-100 mb-4">Join project</button>
+    </form>
+}
 
         </aside>
         </div>
@@ -121,6 +146,26 @@
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
                 <form method="post" asp-action="DeleteProject" asp-route-id="@Model.Id">
                     <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="leaveModal" tabindex="-1" aria-labelledby="leaveModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="leaveModalLabel">Leave project</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to leave <strong>@Model.Title</strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form method="post" asp-action="LeaveProject" asp-route-id="@Model.Id">
+                    <button type="submit" class="btn btn-danger">Leave</button>
                 </form>
             </div>
         </div>

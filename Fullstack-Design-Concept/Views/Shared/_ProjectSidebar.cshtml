@@ -1,26 +1,29 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    var search = ViewData["Search"] as string;
+    var sort = ViewData["Sort"] as string ?? "az";
 }
 
  <aside class="col-lg-3">
-    <div class="p-3 bg-body-tertiary rounded">
-      <h5>Filter</h5>
-      <div class="list-group mb-4">
-        <a href="#" class="list-group-item list-group-item-action">My projects</a>
-        <a href="#" class="list-group-item list-group-item-action active">All projects</a>
-        <a href="#" class="list-group-item list-group-item-action">Liked projects</a>
-      </div>
+    <div class="card">
+        <div class="card-body">
+            <form method="get" asp-controller="Design" asp-action="Projects">
+                <h5>Search</h5>
+                <input type="text" name="search" value="@search" class="form-control mb-4"
+                       placeholder="Title, description or skill" />
 
-      <h5>Sort by</h5>
-      <select class="form-select mb-4">
-        <option>A–Z</option>
-        <option>Z–A</option>
-        <option>Most popular</option>
-      </select>
+                <h5>Sort by</h5>
+                <select name="sort" class="form-select mb-4">
+                    <option value="az" selected="@(sort == "az")">A–Z</option>
+                    <option value="za" selected="@(sort == "za")">Z–A</option>
+                    <option value="newest" selected="@(sort == "newest")">Newest</option>
+                </select>
 
-      <a class="btn btn-accent w-100 mb-2" asp-controller="Design" asp-action="CreateProject">+ Create project</a>
-      <a class="btn btn-outline-secondary w-100" asp-area="" asp-controller="Home" asp-action="Index">Back</a>
+                <button type="submit" class="btn btn-accent w-100 mb-2">Filter</button>
+                <a asp-controller="Design" asp-action="Projects" class="btn btn-outline-secondary w-100 mb-4">Clear</a>
+            </form>
+
+            <a class="btn btn-accent w-100 mb-2" asp-controller="Design" asp-action="CreateProject">+ Create project</a>
+            <a class="btn btn-outline-secondary w-100" asp-controller="Home" asp-action="Index">Back</a>
+        </div>
     </div>
-  </aside>
+</aside>

@@ -7,6 +7,14 @@ namespace Fullstack_Design_Concept.Controllers
     public class DesignController : Controller
     {
 
+        private bool IsOwner(int projectId) =>
+    SampleData.IsLoggedIn && SampleData.ProjectMembers
+        .Any(m => m.ProjectId == projectId
+               && m.UserId == SampleData.CurrentUserId
+               && m.IsOwner);
+
+
+
         public IActionResult Cv(int id = 1)
         {
             var user = SampleData.Users.FirstOrDefault(u => u.Id == id);
@@ -34,8 +42,17 @@ namespace Fullstack_Design_Concept.Controllers
 
 
         public IActionResult CreateProject() => View(new ProjectDemo());
-        public IActionResult EditProject(int id) =>
-            View(SampleData.Projects.FirstOrDefault(p => p.Id == id));
+
+
+        public IActionResult EditProject(int id)
+        {
+            if (!IsOwner(id)) return Forbid();
+
+            var project = SampleData.Projects.FirstOrDefault(p => p.Id == id);
+            if (project == null) return NotFound();
+            return View(project);
+        }
+
 
 
 
@@ -45,8 +62,35 @@ namespace Fullstack_Design_Concept.Controllers
 
 
 
-        // Exempeldata
-        public IActionResult Projects() => View(SampleData.Projects);
+        public IActionResult Projects(string? search, string? sort)
+        {
+            var projects = SampleData.Projects.AsEnumerable();
+
+            // 1. Sök i titel, beskrivning och skills
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                projects = projects.Where(p =>
+                    p.Title.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                    p.Description.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                    p.Skills.Any(s => s.Contains(search, StringComparison.OrdinalIgnoreCase)));
+            }
+
+            // 2. Sortera
+            projects = sort switch
+            {
+                "za" => projects.OrderByDescending(p => p.Title),
+                "newest" => projects.OrderByDescending(p => p.Id),
+                _ => projects.OrderBy(p => p.Title)   // standard: A–Z
+            };
+
+            // 3. Skicka tillbaka valen så att formuläret minns dem
+            ViewData["Search"] = search;
+            ViewData["Sort"] = sort ?? "az";
+
+            return View(projects.ToList());
+        }
+
+
 
         public IActionResult ProjectDetails(int id)
         {
@@ -69,7 +113,8 @@ namespace Fullstack_Design_Concept.Controllers
             var memberIds = memberships.Select(pm => pm.UserId).ToList();
 
             ViewBag.Matches = SampleData.Users
-                .Where(u => u.IsActive && !u.IsPrivate && !memberIds.Contains(u.Id))
+                .Where(u => u.IsActive && !u.IsPrivate && !memberIds.Contains(u.Id)
+            && u.Id != SampleData.CurrentUserId)
                 .Select(u => (User: u,
                               Matched: u.Skills.Select(s => s.Name)
                                                .Intersect(project.Skills, StringComparer.OrdinalIgnoreCase)
@@ -79,7 +124,48 @@ namespace Fullstack_Design_Concept.Controllers
                 .Take(4)
                 .ToList();
 
+            ViewBag.IsOwner = SampleData.IsLoggedIn && SampleData.ProjectMembers
+            .Any(m => m.ProjectId == id && m.UserId == SampleData.CurrentUserId && m.IsOwner);
+
+            ViewBag.IsMember = SampleData.IsLoggedIn && SampleData.ProjectMembers
+            .Any(m => m.ProjectId == id && m.UserId == SampleData.CurrentUserId);
+
             return View(project);
+        }
+
+        [HttpPost]
+        public IActionResult JoinProject(int id)
+        {
+            if (!SampleData.IsLoggedIn)
+                return RedirectToAction("Login");
+
+            bool alreadyMember = SampleData.ProjectMembers
+                .Any(m => m.ProjectId == id && m.UserId == SampleData.CurrentUserId);
+
+            if (!alreadyMember)
+            {
+                SampleData.ProjectMembers.Add(new ProjectMemberDemo
+                {
+                    ProjectId = id,
+                    UserId = SampleData.CurrentUserId,
+                    IsOwner = false
+                });
+            }
+
+            return RedirectToAction("ProjectDetails", new { id });
+        }
+
+        [HttpPost]
+        public IActionResult LeaveProject(int id)
+        {
+            var membership = SampleData.ProjectMembers
+                .FirstOrDefault(m => m.ProjectId == id && m.UserId == SampleData.CurrentUserId);
+
+            // Ägaren får inte lämna sitt eget projekt (då blir projektet ägarlöst)
+            if (membership != null && !membership.IsOwner)
+                SampleData.ProjectMembers.Remove(membership);
+
+            return RedirectToAction("ProjectDetails", new { id });
         }
 
         public IActionResult Users(string? q, int[]? skillIds)
